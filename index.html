@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#07111f">
+<title>ISSRM | Indian Space Small Rockets Mission</title>
+<style>
+:root{--bg:#07111f;--panel:#0d1b2d;--panel2:#10243a;--line:rgba(174,205,235,.15);--text:#eef6ff;--muted:#9eb2c9;--cyan:#61d9ff;--blue:#5795ff;--gold:#ffca70;--green:#67e0b0;--danger:#ff7888;--shadow:0 20px 60px rgba(0,0,0,.28)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 75% -10%,#183a5d 0,transparent 38%),var(--bg);color:var(--text);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.6}button,input,textarea,select{font:inherit}button{cursor:pointer}.wrap{width:min(1160px,calc(100% - 40px));margin:auto}
+nav{height:78px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);position:sticky;top:0;background:rgba(7,17,31,.86);backdrop-filter:blur(18px);z-index:10}.brand{display:flex;gap:12px;align-items:center;text-decoration:none;color:var(--text)}.logo{width:44px;height:44px;border:1px solid rgba(97,217,255,.55);border-radius:50%;display:grid;place-items:center;color:var(--cyan);font-size:22px;box-shadow:0 0 25px #61d9ff20}.brand strong{display:block;letter-spacing:2px;font-size:16px}.brand small{display:block;color:var(--muted);font-size:10px;letter-spacing:1.3px}.navlinks{display:flex;gap:26px;align-items:center}.navlinks a{color:var(--muted);text-decoration:none;font-size:13px}.navlinks a:hover{color:var(--cyan)}.btn{border:1px solid rgba(97,217,255,.4);background:linear-gradient(135deg,#174a69,#17345a);color:white;padding:11px 17px;border-radius:10px;font-weight:650;font-size:13px;transition:.2s}.btn:hover{transform:translateY(-2px);box-shadow:0 10px 25px #2a9ed52a}.btn.secondary{background:transparent;border-color:var(--line);color:var(--muted)}.btn.danger{background:#512333;border-color:#a64a61}.hero{padding:90px 0 72px;min-height:510px;display:grid;grid-template-columns:1.1fr .9fr;align-items:center;gap:35px}.eyebrow{color:var(--cyan);font-size:11px;letter-spacing:3px;text-transform:uppercase;font-weight:700}.hero h1{font-size:clamp(42px,6vw,72px);line-height:1.04;letter-spacing:-2px;margin:18px 0}.hero h1 span{background:linear-gradient(90deg,#fff,#69dfff 65%,#8eaaff);-webkit-background-clip:text;background-clip:text;color:transparent}.hero p{color:var(--muted);max-width:590px;font-size:16px}.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}.visual{height:360px;position:relative;display:grid;place-items:center}.orbit{position:absolute;border:1px solid #68cfff3a;border-radius:50%;transform:rotate(-22deg)}.orbit.one{width:330px;height:125px}.orbit.two{width:390px;height:180px;transform:rotate(35deg)}.planet{width:185px;height:185px;border-radius:50%;background:radial-gradient(circle at 32% 28%,#a4e6ff,#3476a9 30%,#14345d 65%,#07111f 100%);box-shadow:inset -22px -20px 35px #020914,0 0 75px #3aa9e755;position:relative}.planet:after{content:"";position:absolute;width:235px;height:42px;border:8px solid #8acfff66;border-left-color:#8acfff18;border-right-color:#8acfff22;border-radius:50%;top:68px;left:-25px;transform:rotate(-22deg)}.sat{position:absolute;width:12px;height:12px;border-radius:50%;background:var(--gold);box-shadow:0 0 22px var(--gold);top:70px;right:50px}.visual-label{position:absolute;bottom:10px;right:5px;color:#9dbbd2;font-size:11px;letter-spacing:2px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:0 0 70px}.stat{padding:20px 22px;background:linear-gradient(145deg,#11263d,#0b1929);border:1px solid var(--line);border-radius:15px}.stat strong{font-size:29px;color:var(--cyan);display:block}.stat span{font-size:12px;color:var(--muted);letter-spacing:1px;text-transform:uppercase}
+section{padding:55px 0}.section-head{display:flex;justify-content:space-between;gap:20px;align-items:end;margin-bottom:25px}.section-head h2{font-size:30px;margin:7px 0 0;letter-spacing:-.7px}.section-head p{color:var(--muted);font-size:13px;margin:0}.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}.card{background:linear-gradient(155deg,#11263c,#0b1929);border:1px solid var(--line);border-radius:16px;padding:22px;min-height:190px;position:relative;overflow:hidden}.card:after{content:"";position:absolute;width:100px;height:100px;border:1px solid #61d9ff18;border-radius:50%;right:-35px;top:-35px;box-shadow:0 0 0 15px #61d9ff08,0 0 0 30px #61d9ff05}.tag{display:inline-block;color:var(--cyan);background:#61d9ff12;border:1px solid #61d9ff30;border-radius:30px;padding:4px 9px;font-size:10px;letter-spacing:1px;text-transform:uppercase}.card h3{margin:15px 0 7px;font-size:19px}.card p{color:var(--muted);font-size:13px;margin:0 0 15px}.meta{display:flex;gap:14px;flex-wrap:wrap;color:#b8c9dc;font-size:11px}.empty{grid-column:1/-1;border:1px dashed #34516d;border-radius:15px;padding:28px;text-align:center;color:var(--muted)}
+.member-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.member{padding:20px;background:#0d1c2d;border:1px solid var(--line);border-radius:15px;text-align:center}.avatar{width:58px;height:58px;border-radius:18px;margin:0 auto 12px;background:linear-gradient(135deg,#1d5c79,#273b70);display:grid;place-items:center;font-size:21px;color:#c9f5ff;font-weight:800;overflow:hidden}.about{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:center}.about-box{background:linear-gradient(145deg,#11263c,#0b1929);border:1px solid var(--line);border-radius:18px;padding:27px}.about-box p{color:var(--muted);font-size:14px}.principles{display:grid;grid-template-columns:1fr 1fr;gap:12px}.principle{padding:15px;border:1px solid var(--line);border-radius:12px;background:#0b1929}.principle b{display:block;color:var(--cyan);font-size:13px}.principle span{font-size:11px;color:var(--muted)}
+footer{border-top:1px solid var(--line);padding:30px 0;color:var(--muted);font-size:12px}.foot{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
+.modal{position:fixed;inset:0;background:#020813c9;backdrop-filter:blur(8px);z-index:30;display:none;align-items:center;justify-content:center;padding:18px}.modal.show{display:flex}.dialog{width:min(800px,100%);max-height:90vh;overflow:auto;background:#0c1a2b;border:1px solid #35516d;border-radius:18px;box-shadow:var(--shadow);padding:23px}.dialog-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:15px}.dialog h2{margin:0}.close{background:transparent;border:0;color:var(--muted);font-size:25px}.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:15px 0}.tab{border:1px solid var(--line);background:transparent;color:var(--muted);padding:8px 13px;border-radius:8px;font-size:12px}.tab.active{background:#16435c;color:white;border-color:#4eb8df}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:13px}.field{display:flex;flex-direction:column;gap:6px}.field.full{grid-column:1/-1}.field label{font-size:11px;color:#a9bfd3}.field input,.field textarea,.field select{width:100%;background:#071321;border:1px solid #29435d;border-radius:9px;padding:11px;color:white;outline:none}.field input:focus,.field textarea:focus,.field select:focus{border-color:var(--cyan)}.field textarea{min-height:85px;resize:vertical}.form-actions{display:flex;gap:10px;margin-top:15px}.admin-list{margin-top:24px;border-top:1px solid var(--line);padding-top:15px}.admin-row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);font-size:12px}.admin-row span{color:var(--muted)}.tiny{padding:5px 9px;font-size:10px}.note{font-size:11px;color:var(--muted);margin-top:13px}.toast{position:fixed;bottom:20px;left:50%;transform:translate(-50%,20px);opacity:0;background:#123c35;border:1px solid #3b9e83;color:#d9fff3;padding:10px 16px;border-radius:9px;font-size:12px;z-index:50;transition:.25s;pointer-events:none}.toast.show{opacity:1;transform:translate(-50%,0)}
+/* VISUAL MISSION CARDS */
+.mission-card{background:linear-gradient(145deg,#11263c,#091727);border:1px solid var(--line);border-radius:18px;overflow:hidden;transition:.3s}.mission-card:hover{transform:translateY(-5px);border-color:#61d9ff70;box-shadow:0 15px 35px #0005}.mission-banner{height:210px;position:relative;background:#10243a}.mission-banner img{width:100%;height:100%;object-fit:cover}.mission-banner .no-image{height:100%;display:grid;place-items:center;font-size:65px;color:var(--cyan);background:radial-gradient(circle,#174568,#07111f)}.mission-status{position:absolute;top:13px;right:13px;padding:6px 11px;border-radius:30px;font-size:10px;font-weight:800;background:#07111fdd;border:1px solid var(--line)}.mission-body{padding:20px}.mission-title{display:flex;justify-content:space-between;align-items:center;gap:10px}.mission-title h3{margin:8px 0;font-size:22px}.result-badge{display:inline-block;padding:5px 10px;border-radius:20px;font-size:10px;font-weight:800}.result-badge.success{color:#67e0b0;background:#67e0b01a}.result-badge.failure{color:#ff7888;background:#ff78881a}.result-badge.pending{color:#ffca70;background:#ffca701a}.mission-info-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:18px 0}.info-box{background:#071321;border:1px solid var(--line);padding:12px;border-radius:11px;min-width:0}.info-box small{display:block;color:var(--muted);font-size:10px;margin-bottom:4px}.info-box strong{font-size:13px;color:var(--text);overflow-wrap:anywhere}.gallery-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:15px}.gallery-item{background:#071321;border:1px solid var(--line);border-radius:12px;overflow:hidden}.gallery-item img,.gallery-placeholder{width:100%;height:125px;object-fit:cover;display:grid;place-items:center;font-size:35px;background:radial-gradient(circle,#174568,#07111f)}.gallery-item div:last-child{padding:10px;font-size:12px;font-weight:700}.details-btn{width:100%;margin-top:15px}.timeline{margin:20px 0 5px;padding-left:8px}.timeline-item{display:flex;gap:13px;position:relative;padding-bottom:19px}.timeline-item:not(:last-child):before{content:"";position:absolute;left:9px;top:20px;bottom:0;width:2px;background:#34516d}.timeline-dot{width:20px;height:20px;border-radius:50%;background:#193b57;border:2px solid #61d9ff;flex-shrink:0;z-index:1}.timeline-item.done .timeline-dot{background:#67e0b0;border-color:#67e0b0}.timeline-text b{font-size:12px;display:block}.timeline-text small{font-size:10px;color:var(--muted)}.detail-section{background:#071321;border:1px solid var(--line);padding:16px;border-radius:13px;margin-top:13px}.detail-section h3{color:var(--cyan);font-size:14px;margin:0 0 10px}.detail-section p{color:var(--muted);font-size:12px;margin:7px 0;overflow-wrap:anywhere}.detail-hero{width:100%;max-height:290px;object-fit:cover;border-radius:13px;margin:12px 0}.detail-gallery{display:grid;grid-template-columns:1fr 1fr;gap:12px}.detail-gallery img{width:100%;height:170px;object-fit:cover;border-radius:10px}
+@media(max-width:800px){.hero{grid-template-columns:1fr;padding:65px 0 35px}.visual{height:260px}.planet{width:145px;height:145px}.orbit.one{width:270px}.orbit.two{width:310px}.stats{margin-bottom:35px;grid-template-columns:repeat(2,1fr)}.cards{grid-template-columns:1fr 1fr}.member-grid{grid-template-columns:1fr 1fr}.about{grid-template-columns:1fr}.navlinks{gap:12px}.navlinks a{display:none}}
+@media(max-width:520px){.wrap{width:min(100% - 28px,1160px)}nav{height:68px}.brand strong{font-size:14px}.brand small{font-size:8px}.logo{width:39px;height:39px}.hero h1{font-size:43px}.visual{height:225px}.stats{gap:8px}.stat{padding:13px}.stat strong{font-size:23px}.stat span{font-size:9px}.cards{grid-template-columns:1fr}.member-grid{grid-template-columns:1fr 1fr}.section-head{align-items:start;flex-direction:column}.formgrid{grid-template-columns:1fr}.field.full{grid-column:auto}.dialog{padding:17px}.mission-banner{height:175px}.mission-info-grid{gap:7px}.info-box{padding:9px}.gallery-item img,.gallery-placeholder{height:100px}.detail-gallery img{height:120px}}
+</style>
+</head>
+<body>
+<nav><div class="wrap" style="display:flex;align-items:center;justify-content:space-between;width:100%"><a class="brand" href="#"><div class="logo">✦</div><div><strong>ISSRM</strong><small>INDIAN SPACE SMALL ROCKETS MISSION</small></div></a><div class="navlinks"><a href="#missions">Missions</a><a href="#team">Our Team</a><a href="#about">About</a><button class="btn" onclick="openAdmin()">⌘ Dashboard</button></div></div></nav>
+<main><div class="wrap">
+<section class="hero">
+<div><div class="eyebrow">Explore • Engineer • Discover</div><h1>Reaching beyond<br><span>the ordinary.</span></h1><p>Welcome to ISSRM — an independent student space initiative driven by curiosity, experimentation and the ambition to understand space technology.</p><div class="hero-actions"><a class="btn" href="#missions" style="text-decoration:none">Explore missions ↗</a><a class="btn secondary" href="#about" style="text-decoration:none">Discover ISSRM</a></div></div>
+<div class="visual" aria-label="Stylised planet and orbital paths"><div class="orbit one"></div><div class="orbit two"></div><div class="planet"></div><div class="sat"></div><div class="visual-label">A JOURNEY BEYOND LIMITS</div></div>
+</section>
+<div class="stats">
+<div class="stat"><strong id="missionCount">0</strong><span>Mission entries</span></div>
+<div class="stat"><strong id="memberCount">0</strong><span>Team members</span></div>
+<div class="stat"><strong id="satelliteCount">0</strong><span>Satellites</span></div>
+<div class="stat"><strong>∞</strong><span>Curiosity</span></div>
+</div>
+<section id="missions"><div class="section-head"><div><div class="eyebrow">Our work</div><h2>Mission Control</h2></div><p>Visual mission profiles, milestones and updates from ISSRM.</p></div><div class="cards" id="missionCards"></div></section>
+<section id="team"><div class="section-head"><div><div class="eyebrow">The people behind the mission</div><h2>Meet the Team</h2></div><p>Curious minds. Shared ambition.</p></div><div class="member-grid" id="memberCards"></div></section>
+<section id="about"><div class="about"><div><div class="eyebrow">Who we are</div><h2 style="font-size:32px;line-height:1.2">Small steps.<br>Big horizons.</h2><p style="color:var(--muted);font-size:14px">ISSRM is a student-led space initiative focused on learning the fundamentals of rocketry, design, teamwork and responsible experimentation. Every mission is an opportunity to learn, document and improve.</p></div><div class="about-box"><h3 style="margin:0 0 16px">Our guiding principles</h3><div class="principles"><div class="principle"><b>01 / Curiosity</b><span>Ask better questions.</span></div><div class="principle"><b>02 / Innovation</b><span>Build ideas thoughtfully.</span></div><div class="principle"><b>03 / Teamwork</b><span>Learn and grow together.</span></div><div class="principle"><b>04 / Safety</b><span>Responsible learning first.</span></div></div></div></div></section>
+</div></main>
+<footer><div class="wrap foot"><span>© <span id="year"></span> ISSRM — Indian Space Small Rockets Mission</span><span>Built for exploration. Guided by curiosity.</span></div></footer>
+
+<!-- ADMIN DASHBOARD -->
+<div class="modal" id="adminModal" role="dialog" aria-modal="true" aria-label="ISSRM dashboard"><div class="dialog">
+<div class="dialog-head"><div><div class="eyebrow">ISSRM workspace</div><h2>Admin Dashboard</h2></div><button class="close" onclick="closeAdmin()" aria-label="Close">×</button></div>
+<div class="tabs"><button class="tab active" id="missionTab" onclick="switchTab('missions')">＋ Add Mission</button><button class="tab" id="memberTab" onclick="switchTab('members')">＋ Add Member</button></div>
+
+<div id="missionForm">
+<form id="missionEntryForm" onsubmit="saveMission(event)">
+<div class="formgrid">
+<div class="field"><label for="mTitle">Mission / Project name *</label><input id="mTitle" required maxlength="70" placeholder="e.g. TLV-02"></div>
+<div class="field"><label for="mStatus">Mission status</label><select id="mStatus"><option>Planning</option><option>In Progress</option><option>Completed</option><option>On Hold</option></select></div>
+<div class="field"><label for="mResult">Mission result</label><select id="mResult"><option>Pending</option><option>Success</option><option>Failure</option></select></div>
+<div class="field"><label for="mType">Category</label><input id="mType" maxlength="35" placeholder="Rocket / Satellite / Research"></div>
+<div class="field"><label for="mRocket">Rocket name</label><input id="mRocket" maxlength="70" placeholder="e.g. TLV-02"></div>
+<div class="field"><label for="mRocketImage">Rocket image</label><input type="file" id="mRocketImage" accept="image/png,image/jpeg,image/webp"></div>
+<div class="field"><label for="mSatellite">Satellite name</label><input id="mSatellite" maxlength="70" placeholder="Satellite name"></div>
+<div class="field"><label for="mSatelliteImage">Satellite image</label><input type="file" id="mSatelliteImage" accept="image/png,image/jpeg,image/webp"></div>
+<div class="field"><label for="mManufacture">Manufacturing date</label><input type="date" id="mManufacture"></div>
+<div class="field"><label for="mLaunch">Launch date</label><input type="date" id="mLaunch"></div>
+<div class="field"><label for="mFuel">Fuel / propellant record</label><input id="mFuel" maxlength="100" placeholder="Record verified fuel information"></div>
+<div class="field"><label for="mSpecs">Rocket specifications</label><input id="mSpecs" maxlength="180" placeholder="Dimensions / mass / class etc."></div>
+<div class="field full"><label for="mRocketDetails">Rocket details</label><textarea id="mRocketDetails" maxlength="1200" placeholder="Rocket overview and documented specifications..."></textarea></div>
+<div class="field full"><label for="mSatelliteDetails">Satellite details</label><textarea id="mSatelliteDetails" maxlength="1200" placeholder="Satellite purpose, dimensions, payload and other details..."></textarea></div>
+<div class="field full"><label for="mDesc">Mission description *</label><textarea id="mDesc" required maxlength="1000" placeholder="Describe the mission, objective or milestone..."></textarea></div>
+</div>
+<div class="form-actions"><button class="btn" type="submit">Publish mission</button><button class="btn secondary" type="reset">Clear</button></div>
+</form>
+<div class="admin-list"><b>Manage missions</b><div id="manageMissions"></div></div>
+</div>
+
+<div id="memberForm" hidden>
+<form onsubmit="saveMember(event)"><div class="formgrid">
+<div class="field"><label for="pName">Full name *</label><input id="pName" required maxlength="55" placeholder="Member name"></div>
+<div class="field"><label for="pRole">Role *</label><input id="pRole" required maxlength="45" placeholder="e.g. Mission Lead"></div>
+<div class="field"><label for="pIcon">Member profile image</label><input type="file" id="pIcon" accept="image/png,image/jpeg,image/webp"></div>
+<div class="field"><label for="pArea">Department / expertise</label><input id="pArea" maxlength="45" placeholder="e.g. Design & Research"></div>
+<div class="field full"><label for="pBio">Short introduction</label><textarea id="pBio" maxlength="180" placeholder="A short member bio..."></textarea></div>
+</div><div class="form-actions"><button class="btn" type="submit">Add member</button><button class="btn secondary" type="reset">Clear</button></div></form>
+<div class="admin-list"><b>Manage members</b><div id="manageMembers"></div></div>
+</div>
+
+<p class="note">Demo dashboard: data is saved in this browser on this device using local storage. It is not a secure multi-user admin system and does not automatically sync to other visitors. Keep image files reasonably small and export regular backups.</p>
+<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px"><button class="btn secondary tiny" onclick="exportData()">↓ Export backup</button><button class="btn secondary tiny" onclick="document.getElementById('importFile').click()">↑ Import backup</button><input id="importFile" type="file" accept="application/json" hidden onchange="importData(event)"></div>
+</div></div>
+
+<!-- FULL MISSION PROFILE -->
+<div class="modal" id="missionDetailModal" role="dialog" aria-modal="true" aria-label="Mission details">
+<div class="dialog">
+<div class="dialog-head"><div><div class="eyebrow">ISSRM MISSION ARCHIVE</div><h2 id="detailTitle">Mission Details</h2></div><button class="close" onclick="closeMissionDetails()" aria-label="Close">×</button></div>
+<div id="missionDetailContent"></div>
+</div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+const KEY='issrm_site_data_v1';
+const starter={missions:[{id:1,title:'TLV-01',status:'Completed',result:'Pending',date:'',type:'Test Rocket',desc:'A learning milestone in the ISSRM journey. Add the official mission summary and verified results here.',rocket:'TLV-01',rocketImage:'',satellite:'',satelliteImage:'',manufacture:'',launch:'',fuel:'',specs:'',rocketDetails:'',satelliteDetails:''}],members:[]};
+let data=loadData();
+
+function loadData(){
+    try{
+        const v=JSON.parse(localStorage.getItem(KEY));
+        if(v&&Array.isArray(v.missions)&&Array.isArray(v.members)){
+            v.missions=v.missions.map(m=>({
+                result:'Pending',rocket:'',rocketImage:'',satellite:'',satelliteImage:'',
+                manufacture:'',launch:'',fuel:'',specs:'',rocketDetails:'',satelliteDetails:'',
+                ...m
+            }));
+            return v;
+        }
+    }catch(e){}
+    return JSON.parse(JSON.stringify(starter));
+}
+
+function persist(){
+    try{
+        localStorage.setItem(KEY,JSON.stringify(data));
+        render();
+    }catch(e){
+        alert('Browser storage is full. Try smaller images or export your backup and remove older entries.');
+    }
+}
+
+function safe(s=''){
+    return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+
+function render(){
+    document.getElementById('missionCount').textContent=data.missions.length;
+    document.getElementById('memberCount').textContent=data.members.length;
+    document.getElementById('satelliteCount').textContent=data.missions.filter(m=>m.satellite).length;
+
+    document.getElementById('missionCards').innerHTML=data.missions.length
+    ? data.missions.map(m=>`
+        <article class="mission-card">
+            <div class="mission-banner">
+                ${m.rocketImage
+                    ? `<img src="${m.rocketImage}" alt="${safe(m.rocket||'Rocket')}">`
+                    : `<div class="no-image">🚀</div>`}
+                <span class="mission-status">${safe(m.status||'Planning')}</span>
+            </div>
+            <div class="mission-body">
+                <div class="mission-title"><h3>${safe(m.title)}</h3></div>
+                <span class="result-badge ${m.result==='Success'?'success':m.result==='Failure'?'failure':'pending'}">${safe(m.result||'Pending')}</span>
+                <div class="mission-info-grid">
+                    <div class="info-box"><small>🚀 ROCKET</small><strong>${safe(m.rocket||'Not specified')}</strong></div>
+                    <div class="info-box"><small>🛰️ SATELLITE</small><strong>${safe(m.satellite||'Not specified')}</strong></div>
+                    <div class="info-box"><small>📅 LAUNCH DATE</small><strong>${safe(m.launch||'Not announced')}</strong></div>
+                    <div class="info-box"><small>⛽ FUEL RECORD</small><strong>${safe(m.fuel||'Not specified')}</strong></div>
+                </div>
+                <div class="gallery-grid">
+                    <div class="gallery-item">
+                        ${m.rocketImage?`<img src="${m.rocketImage}" alt="Rocket image">`:`<div class="gallery-placeholder">🚀</div>`}
+                        <div>Rocket Gallery</div>
+                    </div>
+                    <div class="gallery-item">
+                        ${m.satelliteImage?`<img src="${m.satelliteImage}" alt="Satellite image">`:`<div class="gallery-placeholder">🛰️</div>`}
+                        <div>Satellite Gallery</div>
+                    </div>
+                </div>
+                <div class="meta" style="margin-top:13px"><span>◈ ${safe(m.type||'ISSRM Mission')}</span>${m.manufacture?`<span>Manufactured: ${safe(m.manufacture)}</span>`:''}</div>
+                <button class="btn details-btn" onclick="openMissionDetails(${Number(m.id)})">View Full Mission Details ↗</button>
+            </div>
+        </article>
+    `).join('')
+    : '<div class="empty">No mission updates yet. Publish a mission from the dashboard.</div>';
+
+    document.getElementById('memberCards').innerHTML=data.members.length
+    ? data.members.map(p=>`
+        <article class="member">
+            <div class="avatar">${p.image?`<img src="${p.image}" alt="${safe(p.name)}" style="width:100%;height:100%;object-fit:cover;">`:safe((p.name||'').slice(0,2).toUpperCase())}</div>
+            <h3>${safe(p.name)}</h3><p>${safe(p.role)}</p>
+            ${p.area?`<p>${safe(p.area)}</p>`:''}
+            ${p.bio?`<p style="margin-top:9px">${safe(p.bio)}</p>`:''}
+        </article>
+    `).join('')
+    : '<div class="empty">Team profiles will appear here when added through the dashboard.</div>';
+
+    document.getElementById('manageMissions').innerHTML=data.missions.length
+    ? data.missions.map(m=>`<div class="admin-row"><div><b>${safe(m.title)}</b><br><span>${safe(m.status)} · ${safe(m.result||'Pending')}</span></div><button class="btn danger tiny" onclick="removeItem('missions',${Number(m.id)})">Delete</button></div>`).join('')
+    : '<p class="note">No missions added.</p>';
+
+    document.getElementById('manageMembers').innerHTML=data.members.length
+    ? data.members.map(p=>`<div class="admin-row"><div><b>${safe(p.name)}</b><br><span>${safe(p.role)}</span></div><button class="btn danger tiny" onclick="removeItem('members',${Number(p.id)})">Delete</button></div>`).join('')
+    : '<p class="note">No members added.</p>';
+}
+
+function openAdmin(){
+    document.getElementById('adminModal').classList.add('show');
+    document.body.style.overflow='hidden';
+    render();
+}
+function closeAdmin(){
+    document.getElementById('adminModal').classList.remove('show');
+    document.body.style.overflow='';
+}
+function switchTab(tab){
+    const isMission=tab==='missions';
+    document.getElementById('missionForm').hidden=!isMission;
+    document.getElementById('memberForm').hidden=isMission;
+    document.getElementById('missionTab').classList.toggle('active',isMission);
+    document.getElementById('memberTab').classList.toggle('active',!isMission);
+}
+function toast(msg){
+    const t=document.getElementById('toast');
+    t.textContent=msg;t.classList.add('show');
+    setTimeout(()=>t.classList.remove('show'),2300);
+}
+function readImage(file){
+    return new Promise((resolve,reject)=>{
+        if(!file)return resolve('');
+        if(!file.type.startsWith('image/'))return reject(new Error('Please choose a valid image.'));
+        if(file.size>1.5*1024*1024)return reject(new Error('Each image must be smaller than 1.5 MB.'));
+        const reader=new FileReader();
+        reader.onload=()=>resolve(reader.result);
+        reader.onerror=()=>reject(new Error('Unable to read image.'));
+        reader.readAsDataURL(file);
+    });
+}
+
+async function saveMission(e){
+    e.preventDefault();
+    const submit=e.submitter;
+    if(submit)submit.disabled=true;
+    try{
+        const rocketImage=await readImage(document.getElementById('mRocketImage').files[0]);
+        const satelliteImage=await readImage(document.getElementById('mSatelliteImage').files[0]);
+        const mission={
+            id:Date.now(),
+            title:document.getElementById('mTitle').value.trim(),
+            status:document.getElementById('mStatus').value,
+            result:document.getElementById('mResult').value,
+            type:document.getElementById('mType').value.trim(),
+            rocket:document.getElementById('mRocket').value.trim(),
+            rocketImage,
+            satellite:document.getElementById('mSatellite').value.trim(),
+            satelliteImage,
+            manufacture:document.getElementById('mManufacture').value,
+            launch:document.getElementById('mLaunch').value,
+            fuel:document.getElementById('mFuel').value.trim(),
+            specs:document.getElementById('mSpecs').value.trim(),
+            rocketDetails:document.getElementById('mRocketDetails').value.trim(),
+            satelliteDetails:document.getElementById('mSatelliteDetails').value.trim(),
+            desc:document.getElementById('mDesc').value.trim()
+        };
+        data.missions.unshift(mission);
+        persist();
+        e.target.reset();
+        toast('Mission published successfully!');
+    }catch(error){
+        alert(error.message);
+    }finally{
+        if(submit)submit.disabled=false;
+    }
+}
+
+async function saveMember(e){
+    e.preventDefault();
+    const submit=e.submitter;
+    if(submit)submit.disabled=true;
+    try{
+        const image=await readImage(document.getElementById('pIcon').files[0]);
+        data.members.push({
+            id:Date.now(),
+            name:document.getElementById('pName').value.trim(),
+            role:document.getElementById('pRole').value.trim(),
+            image,
+            area:document.getElementById('pArea').value.trim(),
+            bio:document.getElementById('pBio').value.trim()
+        });
+        persist();
+        e.target.reset();
+        toast('Member profile added successfully!');
+    }catch(error){
+        alert(error.message);
+    }finally{
+        if(submit)submit.disabled=false;
+    }
+}
+
+function openMissionDetails(id){
+    const m=data.missions.find(x=>Number(x.id)===Number(id));
+    if(!m)return;
+    document.getElementById('detailTitle').textContent=m.title||'Mission Details';
+    const timeline=[
+        {name:'Manufacturing',date:m.manufacture,done:!!m.manufacture},
+        {name:'Testing & Preparation',date:'',done:['In Progress','Completed'].includes(m.status)},
+        {name:'Launch',date:m.launch,done:!!m.launch&&m.result!=='Pending'},
+        {name:'Mission Result',date:m.result||'Pending',done:['Success','Failure'].includes(m.result)}
+    ];
+    document.getElementById('missionDetailContent').innerHTML=`
+        ${m.rocketImage?`<img class="detail-hero" src="${m.rocketImage}" alt="Rocket">`:''}
+        <div class="detail-section">
+            <h3>MISSION OVERVIEW</h3>
+            <p>${safe(m.desc||'No description available.')}</p>
+            <p><b>Status:</b> ${safe(m.status||'Planning')}</p>
+            <p><b>Result:</b> ${safe(m.result||'Pending')}</p>
+            <p><b>Category:</b> ${safe(m.type||'ISSRM')}</p>
+            <p><b>Launch date:</b> ${safe(m.launch||'Not announced')}</p>
+        </div>
+        <div class="detail-section">
+            <h3>🚀 ROCKET INFORMATION</h3>
+            <p><b>Name:</b> ${safe(m.rocket||'Not specified')}</p>
+            <p><b>Manufacturing date:</b> ${safe(m.manufacture||'Not specified')}</p>
+            <p><b>Fuel record:</b> ${safe(m.fuel||'Not specified')}</p>
+            <p><b>Specifications:</b> ${safe(m.specs||'Not specified')}</p>
+            <p>${safe(m.rocketDetails||'No additional rocket details.')}</p>
+        </div>
+        <div class="detail-section">
+            <h3>🛰️ SATELLITE INFORMATION</h3>
+            ${m.satelliteImage?`<img class="detail-hero" src="${m.satelliteImage}" alt="Satellite">`:''}
+            <p><b>Satellite name:</b> ${safe(m.satellite||'Not specified')}</p>
+            <p>${safe(m.satelliteDetails||'No satellite details available.')}</p>
+        </div>
+        <div class="detail-section">
+            <h3>📷 MISSION IMAGE GALLERY</h3>
+            <div class="detail-gallery">
+                ${m.rocketImage?`<img src="${m.rocketImage}" alt="Rocket">`:'<div class="gallery-placeholder">🚀</div>'}
+                ${m.satelliteImage?`<img src="${m.satelliteImage}" alt="Satellite">`:'<div class="gallery-placeholder">🛰️</div>'}
+            </div>
+        </div>
+        <div class="detail-section">
+            <h3>📊 MISSION TIMELINE</h3>
+            <div class="timeline">
+                ${timeline.map(t=>`
+                    <div class="timeline-item ${t.done?'done':''}">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-text"><b>${safe(t.name)}</b><small>${safe(t.date||'Awaiting update')}</small></div>
+                    </div>
+                `).join('')}
+            </div>
+        </div>
+    `;
+    document.getElementById('missionDetailModal').classList.add('show');
+    document.body.style.overflow='hidden';
+}
+function closeMissionDetails(){
+    document.getElementById('missionDetailModal').classList.remove('show');
+    document.body.style.overflow='';
+}
+
+function removeItem(type,id){
+    if(!confirm('Delete this entry?'))return;
+    data[type]=data[type].filter(x=>Number(x.id)!==Number(id));
+    persist();toast('Entry deleted.');
+}
+function exportData(){
+    const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});
+    const url=URL.createObjectURL(blob);
+    const a=document.createElement('a');a.href=url;a.download='issrm-backup.json';a.click();
+    setTimeout(()=>URL.revokeObjectURL(url),1000);
+}
+function importData(e){
+    const f=e.target.files[0];if(!f)return;
+    const r=new FileReader();
+    r.onload=()=>{
+        try{
+            const v=JSON.parse(r.result);
+            if(!Array.isArray(v.missions)||!Array.isArray(v.members))throw Error();
+            data=v;
+            data.missions=data.missions.map(m=>({
+                result:'Pending',rocket:'',rocketImage:'',satellite:'',satelliteImage:'',
+                manufacture:'',launch:'',fuel:'',specs:'',rocketDetails:'',satelliteDetails:'',...m
+            }));
+            persist();toast('Backup imported successfully.');
+        }catch(err){alert('Invalid ISSRM backup file.');}
+    };
+    r.readAsText(f);e.target.value='';
+}
+
+document.getElementById('adminModal').addEventListener('click',e=>{if(e.target.id==='adminModal')closeAdmin();});
+document.getElementById('missionDetailModal').addEventListener('click',e=>{if(e.target.id==='missionDetailModal')closeMissionDetails();});
+document.addEventListener('keydown',e=>{
+    if(e.key==='Escape'){closeAdmin();closeMissionDetails();}
+});
+document.getElementById('year').textContent=new Date().getFullYear();
+render();
+</script>
+</body>
+</html>'''
